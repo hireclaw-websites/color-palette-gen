@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorPalette - Designer Color Palette Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="8" cy="16" r="6" fill="#FF6B6B"/>
+                    <circle cx="16" cy="16" r="6" fill="#4ECDC4"/>
+                    <circle cx="24" cy="16" r="6" fill="#45B7D1"/>
+                </svg>
+                <h1>ColorPalette</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="savedPalettesBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+                    </svg>
+                    Saved
+                </button>
+                <button class="btn btn-primary" id="savePaletteBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    Save Palette
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="toolbar">
+                <div class="harmony-selector">
+                    <label>Harmony Mode</label>
+                    <select id="harmonyMode">
+                        <option value="random">Random</option>
+                        <option value="analogous">Analogous</option>
+                        <option value="monochromatic">Monochromatic</option>
+                        <option value="triad">Triad</option>
+                        <option value="complementary">Complementary</option>
+                        <option value="split-complementary">Split Complementary</option>
+                        <option value="tetradic">Tetradic</option>
+                        <option value="square">Square</option>
+                    </select>
+                </div>
+                <div class="colorblind-selector">
+                    <label>Colorblind Preview</label>
+                    <select id="colorblindMode">
+                        <option value="normal">Normal Vision</option>
+                        <option value="protanopia">Protanopia</option>
+                        <option value="deuteranopia">Deuteranopia</option>
+                        <option value="tritanopia">Tritanopia</option>
+                        <option value="achromatopsia">Achromatopsia</option>
+                    </select>
+                </div>
+                <button class="btn btn-generate" id="generateBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                    </svg>
+                    Generate (Space)
+                </button>
+            </div>
+
+            <div class="palette-container" id="paletteContainer">
+                <!-- Color swatches will be generated here -->
+            </div>
+
+            <div class="palette-info">
+                <p>Press <kbd>Space</kbd> to generate • Click color to copy HEX • Click lock to preserve</p>
+            </div>
+
+            <div class="export-section">
+                <h3>Export Palette</h3>
+                <div class="export-buttons">
+                    <button class="btn btn-export" data-format="css">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        CSS
+                    </button>
+                    <button class="btn btn-export" data-format="scss">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        SCSS
+                    </button>
+                    <button class="btn btn-export" data-format="json">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        JSON
+                    </button>
+                    <button class="btn btn-export" data-format="png">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        PNG
+                    </button>
+                    <button class="btn btn-export" data-format="svg">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        SVG
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Saved Palettes Modal -->
+        <div class="modal" id="savedModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Saved Palettes</h2>
+                    <button class="modal-close" id="closeModal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="saved-palettes-list" id="savedPalettesList">
+                    <!-- Saved palettes will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
